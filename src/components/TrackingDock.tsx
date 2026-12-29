@@ -34,6 +34,7 @@ import { resolvePropLabel } from '../characters/registry';
 import { useStudioExtras } from './studioI18nExtras';
 
 interface TrackingDockProps {
+  motionPanel?: React.ReactNode;
   activeExpressionId: string;
   onSelectExpression: (id: string) => void;
   activeVowelId: VowelPreset['id'] | null;
@@ -66,6 +67,7 @@ interface TrackingDockProps {
 }
 
 export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
+  motionPanel,
   activeExpressionId,
   onSelectExpression,
   activeVowelId,
@@ -269,6 +271,12 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           </span>
           <ChevronDown className="w-3.5 h-3.5 ml-auto shrink-0" />
         </button>
+      )}
+
+      {motionPanel && (
+        <div className="pointer-events-auto shrink-0 rounded-[20px] hig-material px-3 pt-2 pb-3">
+          {motionPanel}
+        </div>
       )}
 
       {trackingOpen ? (

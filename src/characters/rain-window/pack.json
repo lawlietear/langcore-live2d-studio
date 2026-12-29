@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "rain-window",
+  "order": 20,
+  "accent": "#286e70",
+  "assetBase": "./characters/rain-window",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": ["parts/face.png"],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.14,
+      "offsetY": 5
+    }
+  },
+  "license": "All Rights Reserved",
+  "i18n": {
+    "zh-CN": {
+      "name": "雨窗自拍",
+      "studioTitle": "雨窗自拍 Studio",
+      "tagline": "雨窗自拍 · 74 部件",
+      "featureHint": "短发、领带和百褶裙随动作摆动",
+      "keywords": "雨窗自拍 银色短发 衬衫 领带"
+    },
+    "en": {
+      "name": "Rain Window",
+      "studioTitle": "Rain Window Studio",
+      "tagline": "Rain Window · 74 parts",
+      "featureHint": "Independent hair, tie and pleated skirt",
+      "keywords": "rain window silver bob shirt tie"
+    }
+  }
+}

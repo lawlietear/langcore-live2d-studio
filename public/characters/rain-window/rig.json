@@ -1,0 +1,1517 @@
+{
+  "schema": 2,
+  "modelName": "雨窗自拍",
+  "version": "1.1.0",
+  "canvasWidth": 720,
+  "canvasHeight": 1280,
+  "headPivot": [
+    361.5,
+    281
+  ],
+  "neckPivot": [
+    362,
+    341
+  ],
+  "eyeLCenter": [
+    402,
+    201
+  ],
+  "eyeRCenter": [
+    320,
+    201
+  ],
+  "mouthCenter": [
+    362.5,
+    259
+  ],
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "rear_volume",
+      "nameZh": "后发内层",
+      "group": "hair",
+      "src": "./characters/rain-window/parts/rear_volume.png",
+      "zIndex": 0,
+      "bounds": {
+        "x": 211,
+        "y": 22,
+        "w": 301,
+        "h": 285
+      },
+      "pivot": [
+        360,
+        84
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "leg_R",
+      "name": "leg_l",
+      "nameZh": "画面左腿",
+      "group": "body",
+      "src": "./characters/rain-window/parts/leg_l.png",
+      "zIndex": 1,
+      "bounds": {
+        "x": 145,
+        "y": 872,
+        "w": 214,
+        "h": 408
+      },
+      "pivot": [
+        278,
+        902
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "leg_L",
+      "name": "leg_r",
+      "nameZh": "画面右腿",
+      "group": "body",
+      "src": "./characters/rain-window/parts/leg_r.png",
+      "zIndex": 2,
+      "bounds": {
+        "x": 353,
+        "y": 872,
+        "w": 209,
+        "h": 408
+      },
+      "pivot": [
+        442,
+        902
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "leg_R_sock",
+      "name": "sock_l",
+      "nameZh": "画面左袜口",
+      "group": "body",
+      "src": "./characters/rain-window/parts/sock_l.png",
+      "zIndex": 3,
+      "bounds": {
+        "x": 194,
+        "y": 949,
+        "w": 161.5,
+        "h": 56.5
+      },
+      "pivot": [
+        278,
+        977
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "leg_L_sock",
+      "name": "sock_r",
+      "nameZh": "画面右袜口",
+      "group": "body",
+      "src": "./characters/rain-window/parts/sock_r.png",
+      "zIndex": 4,
+      "bounds": {
+        "x": 353,
+        "y": 951.5,
+        "w": 154.5,
+        "h": 55
+      },
+      "pivot": [
+        443,
+        978
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "arm_R_shoulder",
+      "name": "shoulder_l",
+      "nameZh": "画面左肩缝底片",
+      "group": "body",
+      "src": "./characters/rain-window/parts/shoulder_l.png",
+      "zIndex": 5,
+      "bounds": {
+        "x": 185.5,
+        "y": 342.5,
+        "w": 79.5,
+        "h": 233.5
+      },
+      "pivot": [
+        228,
+        411
+      ],
+      "meshCols": 10,
+      "meshRows": 16
+    },
+    {
+      "id": "arm_L_shoulder",
+      "name": "shoulder_r",
+      "nameZh": "画面右肩缝底片",
+      "group": "body",
+      "src": "./characters/rain-window/parts/shoulder_r.png",
+      "zIndex": 6,
+      "bounds": {
+        "x": 460,
+        "y": 343.5,
+        "w": 67,
+        "h": 241.5
+      },
+      "pivot": [
+        489,
+        411
+      ],
+      "meshCols": 10,
+      "meshRows": 16
+    },
+    {
+      "id": "arm_R_hand",
+      "name": "hand_l",
+      "nameZh": "画面左手",
+      "group": "body",
+      "src": "./characters/rain-window/parts/hand_l.png",
+      "zIndex": 7,
+      "bounds": {
+        "x": 48,
+        "y": 818,
+        "w": 69,
+        "h": 175
+      },
+      "pivot": [
+        94,
+        833
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "arm_L_hand",
+      "name": "hand_r",
+      "nameZh": "画面右手",
+      "group": "body",
+      "src": "./characters/rain-window/parts/hand_r.png",
+      "zIndex": 8,
+      "bounds": {
+        "x": 598,
+        "y": 819,
+        "w": 65.5,
+        "h": 174
+      },
+      "pivot": [
+        616,
+        834
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "arm_R",
+      "name": "sleeve_l",
+      "nameZh": "画面左袖",
+      "group": "body",
+      "src": "./characters/rain-window/parts/sleeve_l.png",
+      "zIndex": 9,
+      "bounds": {
+        "x": 68.5,
+        "y": 355,
+        "w": 173.5,
+        "h": 495
+      },
+      "pivot": [
+        227,
+        431
+      ],
+      "meshCols": 10,
+      "meshRows": 22
+    },
+    {
+      "id": "arm_L",
+      "name": "sleeve_r",
+      "nameZh": "画面右袖",
+      "group": "body",
+      "src": "./characters/rain-window/parts/sleeve_r.png",
+      "zIndex": 10,
+      "bounds": {
+        "x": 470,
+        "y": 361,
+        "w": 170,
+        "h": 491.5
+      },
+      "pivot": [
+        491,
+        431
+      ],
+      "meshCols": 10,
+      "meshRows": 22
+    },
+    {
+      "id": "arm_R_cuff",
+      "name": "cuff_l",
+      "nameZh": "画面左袖口",
+      "group": "body",
+      "src": "./characters/rain-window/parts/cuff_l.png",
+      "zIndex": 11,
+      "bounds": {
+        "x": 68.5,
+        "y": 774.5,
+        "w": 71.5,
+        "h": 75.5
+      },
+      "pivot": [
+        102,
+        795
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "arm_L_cuff",
+      "name": "cuff_r",
+      "nameZh": "画面右袖口",
+      "group": "body",
+      "src": "./characters/rain-window/parts/cuff_r.png",
+      "zIndex": 12,
+      "bounds": {
+        "x": 565,
+        "y": 778,
+        "w": 75,
+        "h": 74.5
+      },
+      "pivot": [
+        596,
+        795
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "skirt_core",
+      "nameZh": "裙摆底层",
+      "group": "body",
+      "src": "./characters/rain-window/parts/skirt_core.png",
+      "zIndex": 13,
+      "bounds": {
+        "x": 145,
+        "y": 609.5,
+        "w": 417,
+        "h": 320.5
+      },
+      "pivot": [
+        361,
+        633
+      ],
+      "meshCols": 16,
+      "meshRows": 20
+    },
+    {
+      "id": "skirt_pleat_1",
+      "name": "pleat_1",
+      "nameZh": "裙褶 1",
+      "group": "body",
+      "src": "./characters/rain-window/parts/pleat_1.png",
+      "zIndex": 14,
+      "bounds": {
+        "x": 206,
+        "y": 642,
+        "w": 87,
+        "h": 285.5
+      },
+      "pivot": [
+        266,
+        648
+      ],
+      "meshCols": 6,
+      "meshRows": 14
+    },
+    {
+      "id": "skirt_pleat_2",
+      "name": "pleat_2",
+      "nameZh": "裙褶 2",
+      "group": "body",
+      "src": "./characters/rain-window/parts/pleat_2.png",
+      "zIndex": 15,
+      "bounds": {
+        "x": 245,
+        "y": 642,
+        "w": 87,
+        "h": 286.5
+      },
+      "pivot": [
+        301,
+        648
+      ],
+      "meshCols": 6,
+      "meshRows": 14
+    },
+    {
+      "id": "skirt_pleat_3",
+      "name": "pleat_3",
+      "nameZh": "裙褶 3",
+      "group": "body",
+      "src": "./characters/rain-window/parts/pleat_3.png",
+      "zIndex": 16,
+      "bounds": {
+        "x": 304.5,
+        "y": 640,
+        "w": 59.5,
+        "h": 290
+      },
+      "pivot": [
+        336,
+        648
+      ],
+      "meshCols": 6,
+      "meshRows": 14
+    },
+    {
+      "id": "skirt_pleat_4",
+      "name": "pleat_4",
+      "nameZh": "裙褶 4",
+      "group": "body",
+      "src": "./characters/rain-window/parts/pleat_4.png",
+      "zIndex": 17,
+      "bounds": {
+        "x": 357,
+        "y": 640,
+        "w": 51.5,
+        "h": 290
+      },
+      "pivot": [
+        371,
+        648
+      ],
+      "meshCols": 6,
+      "meshRows": 14
+    },
+    {
+      "id": "skirt_pleat_5",
+      "name": "pleat_5",
+      "nameZh": "裙褶 5",
+      "group": "body",
+      "src": "./characters/rain-window/parts/pleat_5.png",
+      "zIndex": 18,
+      "bounds": {
+        "x": 392,
+        "y": 639,
+        "w": 80,
+        "h": 284
+      },
+      "pivot": [
+        406,
+        648
+      ],
+      "meshCols": 6,
+      "meshRows": 14
+    },
+    {
+      "id": "skirt_pleat_6",
+      "name": "pleat_6",
+      "nameZh": "裙褶 6",
+      "group": "body",
+      "src": "./characters/rain-window/parts/pleat_6.png",
+      "zIndex": 19,
+      "bounds": {
+        "x": 425,
+        "y": 639,
+        "w": 111,
+        "h": 281.5
+      },
+      "pivot": [
+        441,
+        648
+      ],
+      "meshCols": 6,
+      "meshRows": 14
+    },
+    {
+      "id": "body_inner",
+      "name": "neck",
+      "nameZh": "颈部",
+      "group": "body",
+      "src": "./characters/rain-window/parts/neck.png",
+      "zIndex": 20,
+      "bounds": {
+        "x": 305,
+        "y": 264,
+        "w": 118,
+        "h": 129
+      },
+      "pivot": [
+        362,
+        341
+      ],
+      "meshCols": 10,
+      "meshRows": 16
+    },
+    {
+      "id": "body_neck_overlap",
+      "name": "neck_overlap",
+      "nameZh": "下颌后方补片",
+      "group": "body",
+      "src": "./characters/rain-window/parts/neck_overlap.png",
+      "zIndex": 21,
+      "bounds": {
+        "x": 331,
+        "y": 265.5,
+        "w": 62,
+        "h": 47.5
+      },
+      "pivot": [
+        361,
+        307
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "jacket_torso",
+      "name": "shirt",
+      "nameZh": "衬衫躯干",
+      "group": "body",
+      "src": "./characters/rain-window/parts/shirt.png",
+      "zIndex": 22,
+      "bounds": {
+        "x": 209.5,
+        "y": 298,
+        "w": 302.5,
+        "h": 326
+      },
+      "pivot": [
+        359,
+        620
+      ],
+      "meshCols": 16,
+      "meshRows": 24
+    },
+    {
+      "id": "collar_R",
+      "name": "collar_l",
+      "nameZh": "画面左领片",
+      "group": "body",
+      "src": "./characters/rain-window/parts/collar_l.png",
+      "zIndex": 23,
+      "bounds": {
+        "x": 275,
+        "y": 300,
+        "w": 76,
+        "h": 74
+      },
+      "pivot": [
+        318,
+        321
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "collar_L",
+      "name": "collar_r",
+      "nameZh": "画面右领片",
+      "group": "body",
+      "src": "./characters/rain-window/parts/collar_r.png",
+      "zIndex": 24,
+      "bounds": {
+        "x": 375,
+        "y": 299,
+        "w": 75,
+        "h": 75
+      },
+      "pivot": [
+        400,
+        319
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "jacket_torso_buttons",
+      "name": "shirt_buttons",
+      "nameZh": "衬衫门襟",
+      "group": "body",
+      "src": "./characters/rain-window/parts/shirt_buttons.png",
+      "zIndex": 25,
+      "bounds": {
+        "x": 348,
+        "y": 388,
+        "w": 29,
+        "h": 232
+      },
+      "pivot": [
+        363,
+        406
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "belt",
+      "name": "belt",
+      "nameZh": "腰带",
+      "group": "accessory",
+      "src": "./characters/rain-window/parts/belt.png",
+      "zIndex": 26,
+      "bounds": {
+        "x": 249,
+        "y": 609,
+        "w": 209.5,
+        "h": 45.5
+      },
+      "pivot": [
+        356,
+        632
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "hip_pouch_R",
+      "name": "pouch",
+      "nameZh": "腰包",
+      "group": "accessory",
+      "src": "./characters/rain-window/parts/pouch.png",
+      "zIndex": 27,
+      "bounds": {
+        "x": 189.5,
+        "y": 620,
+        "w": 109.5,
+        "h": 104
+      },
+      "pivot": [
+        267,
+        633
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "hip_pouch_R_clasp",
+      "name": "pouch_clasp",
+      "nameZh": "腰包扣件",
+      "group": "accessory",
+      "src": "./characters/rain-window/parts/pouch_clasp.png",
+      "zIndex": 28,
+      "bounds": {
+        "x": 212,
+        "y": 644,
+        "w": 44,
+        "h": 57
+      },
+      "pivot": [
+        267,
+        633
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "collar_tie_R",
+      "name": "tie_l",
+      "nameZh": "画面左领带带环",
+      "group": "accessory",
+      "src": "./characters/rain-window/parts/tie_l.png",
+      "zIndex": 29,
+      "bounds": {
+        "x": 304.5,
+        "y": 340.5,
+        "w": 65.5,
+        "h": 61.5
+      },
+      "pivot": [
+        350,
+        385
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "collar_tie_L",
+      "name": "tie_r",
+      "nameZh": "画面右领带带环",
+      "group": "accessory",
+      "src": "./characters/rain-window/parts/tie_r.png",
+      "zIndex": 30,
+      "bounds": {
+        "x": 352,
+        "y": 340,
+        "w": 66,
+        "h": 63
+      },
+      "pivot": [
+        379,
+        385
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "ribbon_R_tie",
+      "name": "tie_blade",
+      "nameZh": "领带下片",
+      "group": "accessory",
+      "src": "./characters/rain-window/parts/tie_blade.png",
+      "zIndex": 31,
+      "bounds": {
+        "x": 335.5,
+        "y": 396,
+        "w": 57.5,
+        "h": 258.5
+      },
+      "pivot": [
+        364,
+        406
+      ],
+      "meshCols": 8,
+      "meshRows": 24
+    },
+    {
+      "id": "collar_tie_knot",
+      "name": "tie_knot",
+      "nameZh": "领带结",
+      "group": "accessory",
+      "src": "./characters/rain-window/parts/tie_knot.png",
+      "zIndex": 32,
+      "bounds": {
+        "x": 336,
+        "y": 374.5,
+        "w": 56,
+        "h": 45.5
+      },
+      "pivot": [
+        363,
+        396
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "ear_R",
+      "name": "ear_l",
+      "nameZh": "画面左耳",
+      "group": "head",
+      "src": "./characters/rain-window/parts/ear_l.png",
+      "zIndex": 33,
+      "bounds": {
+        "x": 263.5,
+        "y": 197.5,
+        "w": 44.5,
+        "h": 55.5
+      },
+      "pivot": [
+        292,
+        222
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "ear_L",
+      "name": "ear_r",
+      "nameZh": "画面右耳",
+      "group": "head",
+      "src": "./characters/rain-window/parts/ear_r.png",
+      "zIndex": 34,
+      "bounds": {
+        "x": 419,
+        "y": 196,
+        "w": 37.5,
+        "h": 56.5
+      },
+      "pivot": [
+        433,
+        224
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "face_base",
+      "name": "face",
+      "nameZh": "面部底层",
+      "group": "head",
+      "src": "./characters/rain-window/parts/face.png",
+      "zIndex": 35,
+      "bounds": {
+        "x": 266,
+        "y": 53.5,
+        "w": 187,
+        "h": 247.5
+      },
+      "pivot": [
+        361,
+        276
+      ],
+      "meshCols": 18,
+      "meshRows": 18
+    },
+    {
+      "id": "nose",
+      "name": "nose",
+      "nameZh": "鼻尖与鼻影",
+      "group": "face",
+      "src": "./characters/rain-window/parts/nose.png",
+      "zIndex": 36,
+      "bounds": {
+        "x": 343.5,
+        "y": 210.5,
+        "w": 31.5,
+        "h": 39.5
+      },
+      "pivot": [
+        359,
+        230
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "eye_l_white",
+      "nameZh": "画面左眼眼白",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_l_white.png",
+      "zIndex": 37,
+      "bounds": {
+        "x": 289,
+        "y": 188,
+        "w": 53,
+        "h": 27.5
+      },
+      "pivot": [
+        320,
+        201
+      ],
+      "meshCols": 12,
+      "meshRows": 8
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "eye_l_iris",
+      "nameZh": "画面左眼虹膜",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_l_iris.png",
+      "zIndex": 38,
+      "bounds": {
+        "x": 306,
+        "y": 189,
+        "w": 28,
+        "h": 24
+      },
+      "pivot": [
+        320,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 8,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "eye_l_glint",
+      "nameZh": "画面左眼高光",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_l_glint.png",
+      "zIndex": 39,
+      "bounds": {
+        "x": 313,
+        "y": 191.5,
+        "w": 10.5,
+        "h": 9.5
+      },
+      "pivot": [
+        320,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "eye_l_glint_low",
+      "nameZh": "画面左眼下高光",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_l_glint_low.png",
+      "zIndex": 40,
+      "bounds": {
+        "x": 319.5,
+        "y": 201,
+        "w": 10,
+        "h": 9
+      },
+      "pivot": [
+        320,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "eye_l_lower",
+      "nameZh": "画面左眼下睫",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_l_lower.png",
+      "zIndex": 41,
+      "bounds": {
+        "x": 291,
+        "y": 202,
+        "w": 51,
+        "h": 16
+      },
+      "pivot": [
+        320,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "eye_l_upper",
+      "nameZh": "画面左眼上睫",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_l_upper.png",
+      "zIndex": 42,
+      "bounds": {
+        "x": 287,
+        "y": 183.5,
+        "w": 56,
+        "h": 28.5
+      },
+      "pivot": [
+        320,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "eye_l_crease",
+      "nameZh": "画面左眼眼褶",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_l_crease.png",
+      "zIndex": 43,
+      "bounds": {
+        "x": 288,
+        "y": 179,
+        "w": 50,
+        "h": 19
+      },
+      "pivot": [
+        320,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "eye_l_closed",
+      "nameZh": "画面左眼闭眼",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_l_closed.png",
+      "zIndex": 44,
+      "bounds": {
+        "x": 286,
+        "y": 189,
+        "w": 55.5,
+        "h": 20
+      },
+      "pivot": [
+        320,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "brow_R",
+      "name": "brow_l",
+      "nameZh": "画面左眉",
+      "group": "face",
+      "src": "./characters/rain-window/parts/brow_l.png",
+      "zIndex": 45,
+      "bounds": {
+        "x": 290,
+        "y": 159.5,
+        "w": 51,
+        "h": 18.5
+      },
+      "pivot": [
+        314,
+        168
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "eye_r_white",
+      "nameZh": "画面右眼眼白",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_r_white.png",
+      "zIndex": 46,
+      "bounds": {
+        "x": 378,
+        "y": 189.5,
+        "w": 55,
+        "h": 26
+      },
+      "pivot": [
+        402,
+        201
+      ],
+      "meshCols": 12,
+      "meshRows": 8
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "eye_r_iris",
+      "nameZh": "画面右眼虹膜",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_r_iris.png",
+      "zIndex": 47,
+      "bounds": {
+        "x": 388,
+        "y": 189,
+        "w": 28,
+        "h": 24
+      },
+      "pivot": [
+        402,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 8,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "eye_r_glint",
+      "nameZh": "画面右眼高光",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_r_glint.png",
+      "zIndex": 48,
+      "bounds": {
+        "x": 395,
+        "y": 191.5,
+        "w": 10.5,
+        "h": 9.5
+      },
+      "pivot": [
+        402,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "eye_r_glint_low",
+      "nameZh": "画面右眼下高光",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_r_glint_low.png",
+      "zIndex": 49,
+      "bounds": {
+        "x": 401.5,
+        "y": 201,
+        "w": 10,
+        "h": 9
+      },
+      "pivot": [
+        402,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "eye_r_lower",
+      "nameZh": "画面右眼下睫",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_r_lower.png",
+      "zIndex": 50,
+      "bounds": {
+        "x": 378,
+        "y": 202,
+        "w": 55,
+        "h": 16
+      },
+      "pivot": [
+        402,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "eye_r_upper",
+      "nameZh": "画面右眼上睫",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_r_upper.png",
+      "zIndex": 51,
+      "bounds": {
+        "x": 378,
+        "y": 184,
+        "w": 59,
+        "h": 26
+      },
+      "pivot": [
+        402,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "eye_r_crease",
+      "nameZh": "画面右眼眼褶",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_r_crease.png",
+      "zIndex": 52,
+      "bounds": {
+        "x": 378,
+        "y": 179.5,
+        "w": 49,
+        "h": 19.5
+      },
+      "pivot": [
+        402,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "eye_r_closed",
+      "nameZh": "画面右眼闭眼",
+      "group": "face",
+      "src": "./characters/rain-window/parts/eye_r_closed.png",
+      "zIndex": 53,
+      "bounds": {
+        "x": 378.5,
+        "y": 189,
+        "w": 56.5,
+        "h": 19.5
+      },
+      "pivot": [
+        402,
+        201
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "brow_L",
+      "name": "brow_r",
+      "nameZh": "画面右眉",
+      "group": "face",
+      "src": "./characters/rain-window/parts/brow_r.png",
+      "zIndex": 54,
+      "bounds": {
+        "x": 375,
+        "y": 158.5,
+        "w": 59,
+        "h": 16.5
+      },
+      "pivot": [
+        396,
+        168
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "mouth_closed",
+      "name": "mouth_closed",
+      "nameZh": "闭唇",
+      "group": "face",
+      "src": "./characters/rain-window/parts/mouth_closed.png",
+      "zIndex": 55,
+      "bounds": {
+        "x": 338,
+        "y": 248.5,
+        "w": 48,
+        "h": 25.5
+      },
+      "pivot": [
+        363,
+        259
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "mouth_a",
+      "nameZh": "张口",
+      "group": "face",
+      "src": "./characters/rain-window/parts/mouth_a.png",
+      "zIndex": 56,
+      "bounds": {
+        "x": 340.5,
+        "y": 254.25,
+        "w": 43,
+        "h": 16
+      },
+      "pivot": [
+        362,
+        259
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "mouth_cavity_teeth",
+      "name": "mouth_teeth",
+      "nameZh": "上齿",
+      "group": "face",
+      "src": "./characters/rain-window/parts/mouth_teeth.png",
+      "zIndex": 57,
+      "bounds": {
+        "x": 340.5,
+        "y": 254.25,
+        "w": 43,
+        "h": 16
+      },
+      "pivot": [
+        362,
+        259
+      ],
+      "meshCols": 10,
+      "meshRows": 10,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_cavity_tongue",
+      "name": "mouth_tongue",
+      "nameZh": "舌面",
+      "group": "face",
+      "src": "./characters/rain-window/parts/mouth_tongue.png",
+      "zIndex": 58,
+      "bounds": {
+        "x": 340.5,
+        "y": 254.25,
+        "w": 43,
+        "h": 16
+      },
+      "pivot": [
+        362,
+        259
+      ],
+      "meshCols": 10,
+      "meshRows": 10,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_pout",
+      "name": "mouth_o",
+      "nameZh": "圆口",
+      "group": "face",
+      "src": "./characters/rain-window/parts/mouth_o.png",
+      "zIndex": 59,
+      "bounds": {
+        "x": 347.5,
+        "y": 247,
+        "w": 28,
+        "h": 30.5
+      },
+      "pivot": [
+        362,
+        260
+      ],
+      "meshCols": 10,
+      "meshRows": 10
+    },
+    {
+      "id": "hair_side_R",
+      "name": "side_l",
+      "nameZh": "画面左鬓发",
+      "group": "hair",
+      "src": "./characters/rain-window/parts/side_l.png",
+      "zIndex": 60,
+      "bounds": {
+        "x": 211,
+        "y": 50,
+        "w": 102,
+        "h": 249.5
+      },
+      "pivot": [
+        267,
+        104
+      ],
+      "meshCols": 10,
+      "meshRows": 16
+    },
+    {
+      "id": "hair_side_L",
+      "name": "side_r",
+      "nameZh": "画面右鬓发",
+      "group": "hair",
+      "src": "./characters/rain-window/parts/side_r.png",
+      "zIndex": 61,
+      "bounds": {
+        "x": 383,
+        "y": 41,
+        "w": 128.5,
+        "h": 266
+      },
+      "pivot": [
+        414,
+        94
+      ],
+      "meshCols": 10,
+      "meshRows": 16
+    },
+    {
+      "id": "hair_bangs_crown",
+      "name": "crown",
+      "nameZh": "发冠",
+      "group": "hair",
+      "src": "./characters/rain-window/parts/crown.png",
+      "zIndex": 62,
+      "bounds": {
+        "x": 242.5,
+        "y": 29.5,
+        "w": 223.5,
+        "h": 134.5
+      },
+      "pivot": [
+        367,
+        60
+      ],
+      "meshCols": 14,
+      "meshRows": 10
+    },
+    {
+      "id": "hair_bangs",
+      "name": "bangs_l",
+      "nameZh": "大片斜刘海",
+      "group": "hair",
+      "src": "./characters/rain-window/parts/bangs_l.png",
+      "zIndex": 63,
+      "bounds": {
+        "x": 250,
+        "y": 63,
+        "w": 145,
+        "h": 169
+      },
+      "pivot": [
+        364,
+        75
+      ],
+      "meshCols": 12,
+      "meshRows": 18
+    },
+    {
+      "id": "hair_bangs_side_L",
+      "name": "bangs_r",
+      "nameZh": "画面右分线发片",
+      "group": "hair",
+      "src": "./characters/rain-window/parts/bangs_r.png",
+      "zIndex": 64,
+      "bounds": {
+        "x": 375,
+        "y": 66,
+        "w": 86,
+        "h": 143
+      },
+      "pivot": [
+        392,
+        75
+      ],
+      "meshCols": 10,
+      "meshRows": 14
+    },
+    {
+      "id": "ahoge",
+      "name": "flyaway",
+      "nameZh": "头顶游丝",
+      "group": "hair",
+      "src": "./characters/rain-window/parts/flyaway.png",
+      "zIndex": 65,
+      "bounds": {
+        "x": 375,
+        "y": 22,
+        "w": 73,
+        "h": 56.5
+      },
+      "pivot": [
+        385,
+        34
+      ],
+      "meshCols": 8,
+      "meshRows": 10
+    },
+    {
+      "id": "arm_R_pose_upper",
+      "name": "arm_R_pose_upper",
+      "nameZh": "右臂 · 上臂",
+      "group": "body",
+      "src": "./characters/rain-window/parts/arm_R_pose_upper.png",
+      "zIndex": 9.1,
+      "bounds": {
+        "x": 126.5,
+        "y": 357,
+        "w": 113.5,
+        "h": 304
+      },
+      "pivot": [
+        173,
+        614
+      ],
+      "meshCols": 18,
+      "meshRows": 38
+    },
+    {
+      "id": "arm_R_pose_relaxed",
+      "name": "arm_R_pose_relaxed",
+      "nameZh": "右臂 · 屈肘过渡",
+      "group": "body",
+      "src": "./characters/rain-window/parts/arm_R_pose_relaxed.png",
+      "zIndex": 65.5,
+      "bounds": {
+        "x": 50,
+        "y": 569.5,
+        "w": 170.5,
+        "h": 421.5
+      },
+      "pivot": [
+        173,
+        614
+      ],
+      "meshCols": 18,
+      "meshRows": 38
+    },
+    {
+      "id": "arm_L_pose_upper",
+      "name": "arm_L_pose_upper",
+      "nameZh": "左臂 · 上臂",
+      "group": "body",
+      "src": "./characters/rain-window/parts/arm_L_pose_upper.png",
+      "zIndex": 10.1,
+      "bounds": {
+        "x": 472,
+        "y": 363,
+        "w": 95.5,
+        "h": 279
+      },
+      "pivot": [
+        522,
+        595
+      ],
+      "meshCols": 18,
+      "meshRows": 38
+    },
+    {
+      "id": "arm_L_pose_relaxed",
+      "name": "arm_L_pose_relaxed",
+      "nameZh": "左臂 · 屈肘过渡",
+      "group": "body",
+      "src": "./characters/rain-window/parts/arm_L_pose_relaxed.png",
+      "zIndex": 65.5,
+      "bounds": {
+        "x": 476.5,
+        "y": 550.5,
+        "w": 185,
+        "h": 440.5
+      },
+      "pivot": [
+        522,
+        595
+      ],
+      "meshCols": 18,
+      "meshRows": 38
+    },
+    {
+      "id": "arm_R_pose_wave",
+      "name": "arm_R_pose_wave",
+      "nameZh": "右臂 · 挥手",
+      "group": "body",
+      "src": "./characters/rain-window/parts/arm_R_pose_wave.png",
+      "zIndex": 66,
+      "bounds": {
+        "x": 76.30799999999999,
+        "y": 241.552,
+        "w": 148.036,
+        "h": 347.47999999999996
+      },
+      "pivot": [
+        132,
+        550
+      ],
+      "meshCols": 18,
+      "meshRows": 38
+    },
+    {
+      "id": "arm_R_pose_heart",
+      "name": "arm_R_pose_heart",
+      "nameZh": "右臂 · 比心",
+      "group": "body",
+      "src": "./characters/rain-window/parts/arm_R_pose_heart.png",
+      "zIndex": 67,
+      "bounds": {
+        "x": 122.28,
+        "y": 359.264,
+        "w": 238.89600000000002,
+        "h": 236.88000000000002
+      },
+      "pivot": [
+        165,
+        548
+      ],
+      "meshCols": 18,
+      "meshRows": 38
+    },
+    {
+      "id": "arm_L_pose_heart",
+      "name": "arm_L_pose_heart",
+      "nameZh": "左臂 · 比心",
+      "group": "body",
+      "src": "./characters/rain-window/parts/arm_L_pose_heart.png",
+      "zIndex": 68,
+      "bounds": {
+        "x": 358.824,
+        "y": 359.6,
+        "w": 236.544,
+        "h": 236.544
+      },
+      "pivot": [
+        555,
+        548
+      ],
+      "meshCols": 18,
+      "meshRows": 38
+    },
+    {
+      "id": "arm_L_pose_cheek",
+      "name": "arm_L_pose_cheek",
+      "nameZh": "左臂 · 托腮",
+      "group": "body",
+      "src": "./characters/rain-window/parts/arm_L_pose_cheek.png",
+      "zIndex": 69,
+      "bounds": {
+        "x": 364.47999999999996,
+        "y": 183.21599999999998,
+        "w": 158.75199999999998,
+        "h": 386.144
+      },
+      "pivot": [
+        469,
+        521
+      ],
+      "meshCols": 18,
+      "meshRows": 38
+    }
+  ]
+}

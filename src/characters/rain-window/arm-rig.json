@@ -1,0 +1,30 @@
+{
+  "rest": {
+    "R": { "shoulder": [227,431], "elbow": [173,614], "wrist": [94,833] },
+    "L": { "shoulder": [491,431], "elbow": [522,595], "wrist": [616,834] }
+  },
+  "sprites": {
+    "wave": { "R": { "elbow": [132,550], "wrist": [140,401], "mirror": true } },
+    "heart": {
+      "R": { "elbow": [165,548], "wrist": [249,454] },
+      "L": { "elbow": [555,548], "wrist": [471,454] }
+    },
+    "cheek": { "L": { "elbow": [469,521], "wrist": [398,336] } }
+  },
+  "cuff": { "lead": 17, "span": 36 },
+  "tuck": { "start": 48, "span": 54, "speed": 2.5, "width": 0.29, "height": 0.46 },
+  "relaxedForeshorten": 0.52,
+  "wave": {
+    "switchAt": 0.43, "foreshorten": 0.37,
+    "elbow": [136,552], "elbowSwing": [4,3], "wrist": [121,339], "wristSwing": [21,3],
+    "arc": -31, "twist": 0.13, "twistSwing": 0.245
+  },
+  "heart": {
+    "switchAt": 0.71, "foreshorten": 0.26,
+    "center": [360,448], "arc": -56, "turn": 1.8, "twist": 2
+  },
+  "cheek": {
+    "switchAt": 0.43, "foreshorten": 0.26,
+    "jaw": [391,275], "wristOffset": [7,61], "elbow": [475,540], "arc": -66, "twist": 0.04
+  }
+}

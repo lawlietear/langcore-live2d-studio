@@ -9,6 +9,7 @@ import {
 } from '../types/live2d';
 import { resolveCanvasPixelCoords } from '../types/petBridge';
 import { evalBezierPath1D, evalCubicWarpDeltaInto } from './bezierWarp';
+import type { ArmLayers, Gesture } from './motion';
 
 const enum PartRole {
   BODY_INNER = 0,
@@ -62,6 +63,7 @@ const enum PartRole {
   PROP_FLOAT = 48,
   FALLBACK_HEAD = 49,
   FALLBACK_BODY = 50,
+  BELT_POUCH = 51,
 }
 
 const PARAM_KEYS: readonly ParamId[] = PARAM_DEFINITIONS.map((d) => d.id);
@@ -505,6 +507,9 @@ function classifyPartRole(meta: Live2DPartMeta): {
     return { role: PartRole.STRAP, sideSign: sideSign || (id.includes('_L') ? 1 : -1), isExactId: id === 'strap_L' || id === 'strap_R' };
   }
   if (id.startsWith('hip_pouch_')) {
+    if (!id.startsWith('hip_pouch_ribbon_')) {
+      return { role: PartRole.BELT_POUCH, sideSign, isExactId: false };
+    }
     return { role: PartRole.HIP_POUCH, sideSign, isExactId: id === 'hip_pouch_ribbon_L' };
   }
   if (id.startsWith('waist_ribbon') || id.startsWith('bow_waist_')) {
@@ -666,6 +671,8 @@ function computeUnifiedAnchors(
 }
 
 export class Live2DWebGLRenderer {
+  private armLayers: ArmLayers | null = null;
+  private armBlend = 0;
   private canvas: HTMLCanvasElement;
   private gl: WebGL2RenderingContext;
   private program: WebGLProgram;
@@ -1430,6 +1437,13 @@ export class Live2DWebGLRenderer {
     const role = part.role;
     const base = part.basePositions;
     const dst = part.deformedPositions;
+    const armTransform = this.armLayers?.[part.meta.id];
+    if (armTransform === null || (!armTransform && role === PartRole.ARM_LIMB && part.meta.id.includes('_pose_'))) {
+      part.liveOpacity = 0;
+      part.needsDeform = false;
+      part.lastMetaOpacity = part.meta.opacity;
+      return;
+    }
     const uvs = part.uvs;
     const b = part.meta.bounds;
 
@@ -1677,6 +1691,15 @@ export class Live2DWebGLRenderer {
           y = this.tmpY;
           break;
         }
+        case PartRole.BELT_POUCH: {
+          // A leather pouch and its clasp rotate together at the belt loop.
+          const swing = p.ParamSkirtSway * 0.052 + p.ParamRibbonSway * 0.035;
+          this.rotate2DInPlace(x, y, rootX, rootY, swing);
+          this.evalBodyPointInPlace(this.tmpX, this.tmpY, 1, false);
+          x = this.tmpX;
+          y = this.tmpY;
+          break;
+        }
         case PartRole.HIP_POUCH: {
           const pouchWeight = Math.min(1, v / 0.42);
           const ribbonExtra = Math.pow(Math.max(0, (v - 0.32) / 0.68), 1.45);
@@ -1759,6 +1782,10 @@ export class Live2DWebGLRenderer {
           break;
         }
         case PartRole.ARM_LIMB: {
+          if (armTransform) {
+            armTransform(x, y, dst, i);
+            if (this.armBlend === 1) continue;
+          }
           // All arm sub-parts (arm, puff, cuff, hand) share the exact shoulder pivot & armV!
           const armParam = isLeftArm ? p.ParamArmL : p.ParamArmR;
           const breathSwing = (breath - 0.5) * 0.048 * (isLeftArm ? -1 : 1);
@@ -1782,6 +1809,11 @@ export class Live2DWebGLRenderer {
           this.rotate2DInPlace(armLocalX, armLocalY, 0, 0, shRoll);
           x = liveShX + this.tmpX;
           y = liveShY + this.tmpY;
+          // Ease the matching straight sleeve out of its current physics pose.
+          if (armTransform) {
+            x += (dst[i]-x) * this.armBlend;
+            y += (dst[i+1]-y) * this.armBlend;
+          }
           break;
         }
         case PartRole.LOWER_BODY: {
@@ -2360,7 +2392,7 @@ export class Live2DWebGLRenderer {
     }
   }
 
-  public render(params: ParamValues, options: RenderOptions): void {
+  public render(params: ParamValues, options: RenderOptions, gesture: Gesture | null = null): void {
     if (this.contextLost) return;
     const gl = this.gl;
     const manifest = this.manifest;
@@ -2411,7 +2443,7 @@ export class Live2DWebGLRenderer {
     this.setBlend(true, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     const timeSec = performance.now() / 1000;
-    const frameChanged = this.shouldDeformFrame(params);
+    const frameChanged = this.shouldDeformFrame(params) || gesture !== null || this.armLayers !== null;
 
     let anyDirty = frameChanged;
     if (!anyDirty) {
@@ -2426,6 +2458,17 @@ export class Live2DWebGLRenderer {
 
     if (anyDirty) {
       this.prepareFrameKinematics(params, manifest, anchors, timeSec);
+      this.armBlend = gesture ? Math.min(1, gesture.lift * 5) : 0;
+      this.armLayers = gesture ? gesture.solve({
+        body: (x, y) => {
+          this.evalBodyPointInPlace(x, y, 1, true);
+          return [this.tmpX, this.tmpY];
+        },
+        head: (x, y) => {
+          this.applyHeadTransformInPlace(x, y, .32, .28, .055);
+          return [this.tmpX, this.tmpY];
+        },
+      }, gesture.lift) : null;
       for (let i = 0; i < this.parts.length; i++) {
         const part = this.parts[i];
         if (!part.meta.visible) continue;

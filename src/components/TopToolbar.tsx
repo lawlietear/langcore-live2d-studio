@@ -161,12 +161,12 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
       },
     ];
     const musicItems = [
-      {
+      ...(!import.meta.env.VITE_GITHUB_PAGES ? [{
         id: 'default',
         label: t.musicDefault,
         active: musicChoice === 'default',
         onSelect: () => onChangeMusic('default'),
-      },
+      }] : []),
       ...(hasCustomMusic
         ? [{
             id: 'custom',

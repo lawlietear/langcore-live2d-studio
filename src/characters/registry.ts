@@ -1,3 +1,4 @@
+import type { MotionClip } from '../engine/motion';
 import type {
   CharacterId,
   CharacterPack,
@@ -128,10 +129,16 @@ function parseCharacterPack(raw: unknown, sourcePath: string): CharacterPack {
     avatar: { candidates, badgeStyle },
     render: { bangsShadow },
     props,
+    motions: motionModules[sourcePath.replace(/pack\.json$/, 'motions.ts')] ?? [],
     license,
     i18n,
   };
 }
+
+const motionModules = import.meta.glob<readonly MotionClip[]>('./*/motions.ts', {
+  eager: true,
+  import: 'default',
+});
 
 const rawPackModules = import.meta.glob('./*/pack.json', {
   eager: true,

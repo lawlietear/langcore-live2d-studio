@@ -5,6 +5,7 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
+    "character": "node scripts/character.mjs",
     "dev": "vite --config config/vite.config.ts",
     "build": "tsc --noEmit && vite build --config config/vite.config.ts",
     "check:packs": "node scripts/check-character-decoupling.mjs",
@@ -31,6 +32,7 @@
     "@types/ws": "^8.18.1",
     "@vitejs/plugin-react": "^4.5.0",
     "pngjs": "^7.0.0",
+    "sharp": "0.35.6",
     "tailwindcss": "^4.1.7",
     "typescript": "~5.8.3",
     "vite": "^6.3.5",

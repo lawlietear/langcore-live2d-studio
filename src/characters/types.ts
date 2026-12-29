@@ -1,4 +1,5 @@
 import type { Live2DPartMeta } from '../types/live2d';
+import type { MotionClip } from '../engine/motion';
 
 declare const CHARACTER_ID_BRAND: unique symbol;
 
@@ -50,6 +51,7 @@ export interface CharacterPack {
   readonly avatar: CharacterAvatarConfig;
   readonly render: CharacterRenderConfig;
   readonly props: readonly CharacterPropSpec[];
+  readonly motions: readonly MotionClip[];
   readonly license: string;
   readonly i18n: Partial<Record<PackLocale, CharacterPackCopy>> & {
     readonly 'zh-CN': CharacterPackCopy;

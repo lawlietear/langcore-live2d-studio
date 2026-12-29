@@ -25,6 +25,7 @@ export function useOnlineCount(): number | null {
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
+    if (import.meta.env.VITE_GITHUB_PAGES) return;
     let id = '';
     try {
       id = window.sessionStorage.getItem(PRESENCE_ID_KEY) ?? '';

@@ -44,6 +44,8 @@ import {
 } from './characters/registry';
 import { parseRigManifest } from './characters/parseRig';
 import { Live2DPhysicsEngine } from './engine/physics';
+import { MotionPlayer, type MotionStatus } from './engine/motion';
+import { MotionPanel } from './components/MotionPanel';
 import { Live2DWebGLRenderer } from './engine/webglRenderer';
 import { AudioLipSyncAnalyzer, WebcamFaceTracker } from './engine/faceTracker';
 import { IPhoneVtsTracker } from './engine/iphoneTracker';
@@ -210,14 +212,15 @@ function parseInitialQuery() {
   const sp = new URLSearchParams(window.location.search);
   const obsMode = sp.get('obs') === '1' || sp.get('obs') === 'true';
   const matchedPack = findCharacterPack(sp.get('char') ?? undefined);
-  const charId = matchedPack ? matchedPack.id : DEFAULT_CHARACTER_ID;
+  const previewPack = findCharacterPack(import.meta.env.VITE_GITHUB_PAGES);
+  const charId = matchedPack?.id ?? previewPack?.id ?? DEFAULT_CHARACTER_ID;
   const modeRaw = sp.get('mode');
   const mode: TrackingMode =
     modeRaw === 'demo' || modeRaw === 'webcam' || modeRaw === 'manual' || modeRaw === 'cursor'
       ? modeRaw
       : obsMode
         ? 'webcam'
-        : 'cursor';
+        : previewPack ? 'demo' : 'cursor';
   const sourceRaw = sp.get('source');
   const source: TrackingSource | null =
     sourceRaw === 'webcam' ? 'webcam' : sourceRaw === 'iphone' ? 'iphone' : null;
@@ -246,7 +249,7 @@ export function App() {
   const extras = useStudioExtras(locale);
   const initialQueryRef = useLazyRef(parseInitialQuery);
   const isObsMode = initialQueryRef.current.obsMode;
-  const initialMusicConsent = useLazyRef(readMusicConsent);
+  const initialMusicConsent = useLazyRef(() => import.meta.env.VITE_GITHUB_PAGES ? 'off' : readMusicConsent());
   const [musicChoice, setMusicChoice] = useState<MusicChoice>(
     initialMusicConsent.current === 'on' ? 'default' : 'off',
   );
@@ -358,6 +361,8 @@ export function App() {
 
   const manualParamsRef = useLazyRef(createDefaultParams);
   const workingParamsRef = useLazyRef(createDefaultParams);
+  const [motionStatus, setMotionStatus] = useState<MotionStatus>({ active: null, cycling: false });
+  const motionPlayer = useLazyRef(() => new MotionPlayer(setMotionStatus));
   const targetExprRef = useRef<Partial<ParamValues> | null>(null);
   const liveParamsRef = useLazyRef(createDefaultParams);
   const cursorTargetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -435,6 +440,18 @@ export function App() {
   const capabilities = manifest?.capabilities ?? EMPTY_CAPABILITIES;
   const isInitialLoading = shownCharacterId === null && loadError === null;
   const isSwitchingCharacter = shownCharacterId !== null && targetCharacterId !== shownCharacterId;
+  useEffect(() => {
+    motionPlayer.current.stop(true);
+  }, [motionPlayer, targetCharacterId, petStatus.open]);
+
+  const motionPanel = activePack.motions.length > 0 && targetCharacterId === shownCharacterId && !petStatus.open ? (
+    <MotionPanel
+      clips={activePack.motions}
+      status={motionStatus}
+      onPlay={(index, cycle) => motionPlayer.current.play(activePack.motions, index, cycle)}
+      onStop={() => motionPlayer.current.stop()}
+    />
+  ) : null;
 
   const showToast = useCallback((message: string, opts?: { canUndo?: boolean }) => {
     window.clearTimeout(toastTimerRef.current);
@@ -538,7 +555,7 @@ export function App() {
   );
 
   useEffect(() => {
-    if (isObsMode) return;
+    if (isObsMode || import.meta.env.VITE_GITHUB_PAGES) return;
     let cancelled = false;
 
     void fetchPetStatus().then((status) => {
@@ -1004,6 +1021,8 @@ export function App() {
         );
       }
 
+      if (motionPlayer.current.step(dt, working)) allowAutoBlink = false;
+
       if (audioActiveRef.current) {
         const lip = audioRef.current.getMouthOpen();
         if (lip > 0.03) {
@@ -1039,25 +1058,28 @@ export function App() {
       liveParamsRef.current = finalParams;
 
       const sheetOpen = isMobileRef.current && mobileSheetRef.current !== null;
-      const targetPanYOffset = sheetOpen
+      const showMotionArea = sheetOpen && mobileSheetRef.current === 'expr' &&
+        getCharacterPack(targetCharacterIdRef.current).motions.length > 0;
+      const targetPanYOffset = showMotionArea ? 0.35 : sheetOpen
         ? mobileSheetRef.current === 'expr' || mobileSheetRef.current === 'params'
           ? 0.1
           : 0.08
         : 0;
       const camAlpha = 1 - Math.exp(-9 * dt);
       sheetAutoOffsetRef.current.panY = lerp(sheetAutoOffsetRef.current.panY, targetPanYOffset, camAlpha);
+      sheetAutoOffsetRef.current.zoomAdd = lerp(sheetAutoOffsetRef.current.zoomAdd, showMotionArea ? -0.46 : 0, camAlpha);
 
       const baseOpts = renderOptionsRef.current;
       const effectiveOpts: RenderOptions =
         sheetOpen || Math.abs(sheetAutoOffsetRef.current.panY) > 0.002
           ? {
               ...baseOpts,
-              zoom: baseOpts.zoom + sheetAutoOffsetRef.current.zoomAdd,
+              zoom: baseOpts.zoom * (1 + sheetAutoOffsetRef.current.zoomAdd),
               panY: baseOpts.panY + sheetAutoOffsetRef.current.panY,
             }
           : baseOpts;
 
-      rendererRef.current?.render(finalParams, effectiveOpts);
+      rendererRef.current?.render(finalParams, effectiveOpts, motionPlayer.current.gesture);
 
       uiSyncAccum += dt;
       const detectedChanged =
@@ -1076,7 +1098,7 @@ export function App() {
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [audioRef, drawLandmarksOverlay, iphoneTrackerRef, isObsMode, liveParamsRef, manualParamsRef, physicsRef, trackerRef, workingParamsRef]);
+  }, [audioRef, drawLandmarksOverlay, iphoneTrackerRef, isObsMode, liveParamsRef, manualParamsRef, motionPlayer, physicsRef, trackerRef, workingParamsRef]);
 
   const clearCamera = useCallback(() => {
     cameraStartRef.current = null;
@@ -1414,6 +1436,7 @@ export function App() {
   }, [capabilities, manualParamsRef, physicsRef, pushHistory, showToast, t.reset, t.toastParamsReset]);
 
   const handleResetParams = useCallback(() => {
+    motionPlayer.current.stop(true);
     pushHistory(t.reset);
     const def = createDefaultParams();
     manualParamsRef.current = def;
@@ -1432,7 +1455,7 @@ export function App() {
       });
     }
     showToast(t.toastParamsReset, { canUndo: true });
-  }, [buildPetSyncState, manualParamsRef, physicsRef, pushHistory, showToast, t.reset, t.toastParamsReset]);
+  }, [buildPetSyncState, manualParamsRef, motionPlayer, physicsRef, pushHistory, showToast, t.reset, t.toastParamsReset]);
 
   const handleResetView = useCallback(() => {
     setRenderOptions((p) => ({
@@ -1933,7 +1956,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (isObsMode || musicPromptOpen) return;
+    if (isObsMode || musicPromptOpen || import.meta.env.VITE_GITHUB_PAGES) return;
     try {
       if (window.localStorage.getItem(TOUR_DONE_KEY) === '1') return;
     } catch {
@@ -2242,6 +2265,7 @@ export function App() {
           />
 
           <TrackingDock
+            motionPanel={motionPanel}
             activeExpressionId={activeExpressionId}
             onSelectExpression={handleSelectExpression}
             activeVowelId={activeVowelId}
@@ -2298,6 +2322,7 @@ export function App() {
       {/* Mobile & Compact Tablet Chrome (< 1024px) */}
       {!isObsMode && isMobile && (
         <MobileStudioChrome
+          motionPanel={motionPanel}
           activeCharacterId={targetCharacterId}
           onSelectCharacter={handleSelectCharacter}
           characterLoading={isSwitchingCharacter}

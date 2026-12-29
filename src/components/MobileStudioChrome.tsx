@@ -86,6 +86,7 @@ export type MobileSheetId =
 type PartFilter = 'all' | 'face' | 'hair' | 'body' | 'accessory';
 
 interface MobileStudioChromeProps {
+  motionPanel?: React.ReactNode;
   activeCharacterId: CharacterId;
   onSelectCharacter: (id: CharacterId) => void;
   characterLoading?: boolean;
@@ -199,6 +200,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   onSnapshot,
   onCopyShareUrl,
   onlineLabel,
+  motionPanel,
   activeExpressionId,
   onSelectExpression,
   activeVowelId,
@@ -254,12 +256,12 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
     },
   ];
   const musicItems = [
-    {
+    ...(!import.meta.env.VITE_GITHUB_PAGES ? [{
       id: 'default',
       label: t.musicDefault,
       active: musicChoice === 'default',
       onSelect: () => onChangeMusic('default'),
-    },
+    }] : []),
     ...(hasCustomMusic
       ? [{
           id: 'custom',
@@ -731,6 +733,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
             {/* TAB: Expressions & AIUEO */}
             {activeSheet === 'expr' && (
               <div className="flex flex-col gap-3">
+                {motionPanel}
                 <div className="grid grid-cols-4 gap-1.5">
                   {EXPRESSION_PRESETS.map((preset) => {
                     const active = activeExpressionId === preset.id;
